@@ -1,34 +1,26 @@
-#include "AudioFile.h"
+#include "AudioIO.h"
+#include "Effect.h"
+#include <iostream>
 
-int main()
-{
-    AudioFile<float> audioFileIn;
-    AudioFile<float> audioFileOut;
-    AudioFile<float>::AudioBuffer buffer;
-    audioFileIn.load("./data/sample1.wav");
-    audioFileIn.printSummary();
-    
-    int numChannels = audioFileIn.getNumChannels();
-    int numSamples = audioFileIn.getNumSamplesPerChannel();
-    
-    buffer.resize(numChannels);
-    buffer[0].resize(numSamples);
-    buffer[1].resize(numSamples);
+int main() {
+    const std::string wavPath = "./data/sample1.wav";
+    std::optional<AudioData> audioData = AudioIO::load(wavPath);
+    if (!audioData) {
+        std::cerr << "load failed\n";
+        return 1;
+    }
 
-    audioFileOut.setAudioBufferSize (numChannels, numSamples);
-    
-    for(int ch = 0; ch < numChannels; ch++)
-    {
-        for(int i = 0; i < numSamples; i++)
-        {
-            float currentSamples = audioFileIn.samples[ch][i];
-            buffer[ch][i] = std::abs(tanh(currentSamples*50));
-        }   
-    }    
-    bool ok = audioFileOut.setAudioBuffer (buffer);
-    audioFileOut.setBitDepth(16);
-    audioFileOut.setSampleRate(44100);
-    audioFileOut.save("out.wav");
+    AudioInfo audioInfo = audioData->info;
+    Effect effect;
+    for (int ch = 0; ch < audioInfo.numChannels; ch++) {
+        for (int i = 0; i < audioInfo.numSamples; i++) {
+            effect.process(audioData->buffer[ch][i]);
+        }
+    }
 
+    if (!AudioIO::save(audioData.value())) {
+        std::cerr << "save failed\n";
+        return 1;
+    }
     return 0;
 }

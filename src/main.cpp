@@ -1,5 +1,6 @@
 #include "AudioIO.h"
 #include "Effect.h"
+#include "OctaveFuzz.h"
 #include <iostream>
 
 int main() {
@@ -11,7 +12,7 @@ int main() {
     }
 
     AudioInfo audioInfo = audioData->info;
-    Effect effect;
+    OctaveFuzz effect;
     for (int ch = 0; ch < audioInfo.numChannels; ch++) {
         for (int i = 0; i < audioInfo.numSamples; i++) {
             effect.process(audioData->buffer[ch][i]);

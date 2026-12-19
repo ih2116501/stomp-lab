@@ -3,11 +3,13 @@
 #include "OctaveFuzz.h"
 #include <iostream>
 
-int main() {
-    const std::string wavPath = "./data/sample1.wav";
-    std::optional<AudioData> audioData = AudioIO::load(wavPath);
+int main(int argc, char *argv[]) {
+    const std::string inputPath = argc > 1 ? argv[1] : "./data/sample1.wav";
+    const std::string outputPath = argc > 2 ? argv[2] : "./out.wav";
+
+    std::optional<AudioData> audioData = AudioIO::load(inputPath);
     if (!audioData) {
-        std::cerr << "load failed\n";
+        std::cerr << "load failed: " << inputPath;
         return 1;
     }
 
@@ -19,7 +21,7 @@ int main() {
         }
     }
 
-    if (!AudioIO::save(audioData.value())) {
+    if (!AudioIO::save(audioData.value(), outputPath)) {
         std::cerr << "save failed\n";
         return 1;
     }

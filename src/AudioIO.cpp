@@ -23,7 +23,7 @@ std::optional<AudioData> load(const std::string &filePath) {
     return audioData;
 }
 
-bool save(const AudioData &audioData) {
+bool save(const AudioData &audioData, const std::string &outputPath) {
     AudioFile<float> audioFile;
     const AudioInfo &audioInfo = audioData.info;
     audioFile.setAudioBuffer(audioData.buffer);
@@ -32,7 +32,7 @@ bool save(const AudioData &audioData) {
     audioFile.setNumSamplesPerChannel(audioInfo.numSamples);
     audioFile.setBitDepth(audioInfo.bitDepth);
     audioFile.setSampleRate(audioInfo.sampleRate);
-    bool ok = audioFile.save("./out.wav");
+    bool ok = audioFile.save(outputPath);
     return ok;
 }
 

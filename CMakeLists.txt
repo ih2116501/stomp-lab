@@ -6,6 +6,10 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 add_executable(${PROJECT_NAME} src/main.cpp src/AudioIO.cpp
     effects/OctaveFuzz.cpp)
+target_compile_options(${PROJECT_NAME} PRIVATE
+    -fdiagnostics-color=always
+    -ftemplate-backtrace-limit=1
+)
 target_include_directories(${PROJECT_NAME} PRIVATE
     ${CMAKE_SOURCE_DIR}/src
     ${CMAKE_SOURCE_DIR}/external/AudioFile

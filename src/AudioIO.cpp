@@ -15,7 +15,7 @@ std::optional<AudioData> load(const std::string &filePath) {
         static_cast<int>(audioFile.getSampleRate()),
         audioFile.getBitDepth(),
     };
-
+    audioFile.samples.resize(1);
     AudioData audioData = {
         info,
         std::move(audioFile.samples),
@@ -27,8 +27,8 @@ bool save(const AudioData &audioData, const std::string &outputPath) {
     AudioFile<float> audioFile;
     const AudioInfo &audioInfo = audioData.info;
     audioFile.setAudioBuffer(audioData.buffer);
-    audioFile.setAudioBufferSize(audioInfo.numChannels, audioInfo.numSamples);
-    audioFile.setNumChannels(audioInfo.numChannels);
+    audioFile.setAudioBufferSize(1, audioInfo.numSamples);
+    audioFile.setNumChannels(1);
     audioFile.setNumSamplesPerChannel(audioInfo.numSamples);
     audioFile.setBitDepth(audioInfo.bitDepth);
     audioFile.setSampleRate(audioInfo.sampleRate);

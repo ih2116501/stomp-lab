@@ -15,10 +15,8 @@ int main(int argc, char *argv[]) {
 
     AudioInfo audioInfo = audioData->info;
     OctaveFuzz effect;
-    for (int ch = 0; ch < audioInfo.numChannels; ch++) {
-        for (int i = 0; i < audioInfo.numSamples; i++) {
-            effect.process(audioData->buffer[ch][i]);
-        }
+    for (int i = 0; i < audioInfo.numSamples; i++) {
+        effect.process(audioData->buffer[0][i]);
     }
 
     if (!AudioIO::save(audioData.value(), outputPath)) {

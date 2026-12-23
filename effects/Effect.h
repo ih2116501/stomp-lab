@@ -1,7 +1,8 @@
 #pragma once
+#include <vector>
 
 class Effect {
   public:
     virtual ~Effect() = default;
-    virtual void process(float &sample) = 0;
+    virtual void process(std::vector<float> &samples) = 0;
 };

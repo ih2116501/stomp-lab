@@ -15,9 +15,7 @@ int main(int argc, char *argv[]) {
 
     AudioInfo audioInfo = audioData->info;
     OctaveFuzz effect;
-    for (int i = 0; i < audioInfo.numSamples; i++) {
-        effect.process(audioData->buffer[0][i]);
-    }
+    effect.process(audioData->buffer[0]);
 
     if (!AudioIO::save(audioData.value(), outputPath)) {
         std::cerr << "save failed\n";

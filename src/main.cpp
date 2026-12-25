@@ -1,5 +1,6 @@
 #include "AudioIO.h"
 #include "Effect.h"
+#include "EffectChain.h"
 #include "OctaveFuzz.h"
 #include "Tremolo.h"
 #include <iostream>
@@ -16,14 +17,11 @@ int main(int argc, char *argv[]) {
     }
 
     AudioInfo audioInfo = audioData->info;
-    std::vector<std::unique_ptr<Effect>> chain;
-
-    chain.push_back(std::make_unique<OctaveFuzz>());
-    chain.push_back(std::make_unique<Tremolo>());
-
-    for (std::unique_ptr<Effect> &effect : chain) {
-        effect->process(audioData->buffer[0]);
-    }
+    EffectChain chain;
+    
+    chain.addEffect(std::make_unique<OctaveFuzz>());
+    chain.addEffect(std::make_unique<Tremolo>());
+    chain.process(audioData->buffer[0]);
 
     if (!AudioIO::save(audioData.value(), outputPath)) {
         std::cerr << "save failed\n";

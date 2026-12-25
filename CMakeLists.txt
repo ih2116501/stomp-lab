@@ -5,7 +5,8 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 add_executable(${PROJECT_NAME} src/main.cpp src/AudioIO.cpp
-    effects/OctaveFuzz.cpp effects/Tremolo.cpp)
+    effects/OctaveFuzz.cpp effects/Tremolo.cpp
+    effects/EffectChain.cpp)
 target_compile_options(${PROJECT_NAME} PRIVATE
     -fdiagnostics-color=always
     -ftemplate-backtrace-limit=1

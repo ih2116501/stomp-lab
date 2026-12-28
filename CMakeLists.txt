@@ -10,6 +10,9 @@ add_executable(${PROJECT_NAME} src/main.cpp src/AudioIO.cpp
 target_compile_options(${PROJECT_NAME} PRIVATE
     -fdiagnostics-color=always
     -ftemplate-backtrace-limit=1
+    -Wall
+    -Wextra
+    -Wpedantic
 )
 target_include_directories(${PROJECT_NAME} PRIVATE
     ${CMAKE_SOURCE_DIR}/src

@@ -18,7 +18,8 @@ int main(int argc, char *argv[]) {
 
     AudioInfo audioInfo = audioData->info;
     EffectChain chain;
-    
+
+    chain.Init(audioInfo.sampleRate);
     chain.addEffect(std::make_unique<OctaveFuzz>());
     chain.addEffect(std::make_unique<Tremolo>());
     chain.process(audioData->buffer[0]);

@@ -12,7 +12,7 @@ void Tremolo::Init(float sampleRate) {
 }
 
 void Tremolo::process(std::vector<float> &samples) {
-    for (int i = 0; i < samples.size(); i++) {
+    for (size_t i = 0; i < samples.size(); i++) {
         samples[i] = samples[i] * (std::sin(static_cast<float>(i) * m_step) + 1) * 0.5f;
     }
 }

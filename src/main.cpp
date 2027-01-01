@@ -3,6 +3,7 @@
 #include "EffectChain.h"
 #include "OctaveFuzz.h"
 #include "Tremolo.h"
+#include "Delay.h"
 #include <iostream>
 #include <memory>
 
@@ -20,8 +21,9 @@ int main(int argc, char *argv[]) {
     EffectChain chain;
 
     chain.Init(audioInfo.sampleRate);
-    chain.addEffect(std::make_unique<OctaveFuzz>());
-    chain.addEffect(std::make_unique<Tremolo>());
+    // chain.addEffect(std::make_unique<OctaveFuzz>());
+    // chain.addEffect(std::make_unique<Tremolo>());
+    chain.addEffect(std::make_unique<Delay>());
     chain.process(audioData->buffer[0]);
 
     if (!AudioIO::save(audioData.value(), outputPath)) {

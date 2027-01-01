@@ -4,8 +4,8 @@
 
 class Tremolo : public Effect {
   public:
-    void process(std::vector<float> &samples) override;
     void Init(float sampleRate) override;
+    void process(std::vector<float> &samples) override;
 
   private:
     float m_step = 0.0f;
